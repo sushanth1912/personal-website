@@ -77,7 +77,7 @@ export default function AppleExperience() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {exp.achievements.map((achievement, i) => (
-                  <div className="flex items-start space-x-3">
+                  <div key={i} className="flex items-start space-x-3">
                     <div className="flex-shrink-0 w-2 h-2 bg-silver-600 rounded-full mt-2"></div>
                     <p className="text-matte-black-700 dark:text-silver-300">{achievement}</p>
                   </div>

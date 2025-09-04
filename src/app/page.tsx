@@ -67,7 +67,7 @@ export default function Home() {
               </p>
               <p className="text-lg sm:text-xl text-apple-gray-600 dark:text-apple-gray-400 leading-relaxed">
                 My passion lies in applying analytical and AI expertise to solve complex business problems, 
-                automate processes, and drive innovation. I've successfully reduced logistics costs, improved delivery times, 
+                automate processes, and drive innovation. I&apos;ve successfully reduced logistics costs, improved delivery times, 
                 and led cross-functional teams to achieve exceptional results.
               </p>
             </div>
@@ -202,10 +202,10 @@ export default function Home() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="animate-fade-in-up">
             <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-8">
-              Let's Connect
+              Let&apos;s Connect
             </h2>
             <p className="text-xl sm:text-2xl text-gray-400 mb-12">
-              Ready to innovate together? Let's build something amazing.
+              Ready to innovate together? Let&apos;s build something amazing.
             </p>
           </div>
 
