@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 29, 29, 31;
+  --background-rgb: 245, 245, 247;
+  --silver: 192, 192, 192;
+  --matte-black: 28, 28, 30;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 245, 245, 247;
+    --background-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-apple-gray-900 dark:bg-black dark:text-white;
+  }
+}
+
+@layer components {
+  /* Apple-style buttons */
+  .btn-apple {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-full transition-all duration-300 ease-out;
+  }
+  
+  .btn-apple-primary {
+    @apply bg-apple-blue text-white hover:bg-blue-600 hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-apple-secondary {
+    @apply bg-white/10 backdrop-blur-sm text-white border border-white/20 hover:bg-white/20 hover:scale-105;
+  }
+  
+  .btn-apple-outline {
+    @apply bg-transparent text-apple-blue border-2 border-apple-blue hover:bg-apple-blue hover:text-white hover:scale-105;
+  }
+  
+  /* Apple-style sections */
+  .apple-section {
+    @apply min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8;
+  }
+  
+  .apple-hero-text {
+    @apply text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-none;
+  }
+  
+  .apple-subtext {
+    @apply text-xl sm:text-2xl lg:text-3xl font-medium text-apple-gray-600 dark:text-apple-gray-400 mt-6;
+  }
+  
+  /* Apple-style cards */
+  .apple-card {
+    @apply bg-white/80 dark:bg-apple-gray-900/80 backdrop-blur-xl rounded-3xl border border-apple-gray-200 dark:border-apple-gray-700 shadow-2xl hover:shadow-2xl transition-all duration-500;
+  }
+  
+  /* Apple-style gradients */
+  .apple-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .apple-gradient-blue {
+    background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+  }
+  
+  /* Parallax container */
+  .parallax-container {
+    @apply relative overflow-hidden;
+  }
+  
+  /* Sticky navigation */
+  .sticky-nav {
+    @apply fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-apple-gray-200 dark:border-apple-gray-700;
+  }
+}
+
+@layer utilities {
+  /* Text utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-apple-blue to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 1.2s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 1.2s ease-out forwards;
+  }
+  
+  .animate-text-reveal {
+    animation: textReveal 2s ease-out forwards;
+  }
+  
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-transform duration-300 ease-out hover:-translate-y-2;
+  }
+  
+  .hover-glow {
+    @apply transition-shadow duration-300 ease-out hover:shadow-2xl hover:shadow-apple-blue/25;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Apple-style scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Apple-style selection */
+::selection {
+  background: rgba(0, 122, 255, 0.2);
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
